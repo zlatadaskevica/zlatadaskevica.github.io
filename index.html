@@ -3,54 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Domain and Web Hosting</title>
+  <meta name="description" content="A short project about domain registration, DNS, web hosting, and HTTPS.">
+  <title>Domain &amp; Web Hosting</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #587080;
+      --accent: #147d78;
+      --paper: #f3f7f8;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
     body {
-      max-width: 760px;
-      margin: 60px auto;
-      padding: 0 24px;
-      font: 17px/1.6 Arial, sans-serif;
-      color: #20313d;
-      background: #f5f7f8;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif;
     }
-    h1 { font-size: 2.5rem; line-height: 1.15; }
-    h2 { margin-bottom: 4px; color: #147d78; }
-    section {
-      margin: 18px 0;
-      padding: 18px 22px;
-      background: white;
-      border-radius: 12px;
+    main { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 54px 0; }
+    .hero {
+      padding: clamp(28px, 6vw, 58px);
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(135deg, #17384c, #147d78);
     }
-    footer { margin-top: 32px; color: #586873; font-size: 14px; }
+    .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(36px, 7vw, 62px); line-height: 1.06; letter-spacing: -.04em; }
+    .hero p:last-child { max-width: 650px; margin: 20px 0 0; color: #e4f2f1; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+    article {
+      padding: 22px;
+      border: 1px solid #e0e8eb;
+      border-radius: 16px;
+      background: var(--card);
+    }
+    article h2 { margin: 0 0 8px; color: var(--accent); font-size: 20px; }
+    article p { margin: 0; color: var(--muted); }
+    .note { margin-top: 20px; padding: 22px; border-left: 4px solid var(--accent); border-radius: 10px; background: #e4f1ef; }
+    .note h2 { margin: 0 0 6px; font-size: 19px; }
+    .note p { margin: 0; color: var(--muted); }
+    footer { padding: 24px 4px 0; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
   <main>
-    <p>MY WEB HOSTING PROJECT</p>
-    <h1>How does a website reach you?</h1>
-    <p>A domain name is an easy-to-remember address. DNS records help direct it to the right service.</p>
+    <header class="hero">
+      <p class="eyebrow">Domain registration and web hosting</p>
+      <h1>How does a website find its way to you?</h1>
+      <p>A domain is an easy-to-remember address. DNS records connect that address to the services that host a website.</p>
+    </header>
 
-    <section>
-      <h2>A record</h2>
-      <p>Connects a domain name to an IPv4 address.</p>
+    <section class="grid" aria-label="DNS record types">
+      <article>
+        <h2>A record</h2>
+        <p>Points a domain to an IPv4 address where a website is hosted.</p>
+      </article>
+      <article>
+        <h2>AAAA record</h2>
+        <p>Points a domain to an IPv6 address.</p>
+      </article>
+      <article>
+        <h2>CNAME record</h2>
+        <p>Creates an alias, for example connecting “www” to another domain name.</p>
+      </article>
+      <article>
+        <h2>MX record</h2>
+        <p>Directs email for a domain to its mail server.</p>
+      </article>
+      <article>
+        <h2>TXT record</h2>
+        <p>Stores text in DNS, often for domain verification or email security.</p>
+      </article>
+      <article>
+        <h2>NS record</h2>
+        <p>Identifies the name servers that manage a domain’s DNS records.</p>
+      </article>
     </section>
 
-    <section>
-      <h2>CNAME record</h2>
-      <p>Points one name, such as “www”, to another domain name.</p>
+    <section class="note">
+      <h2>Hosting and HTTPS</h2>
+      <p>Web hosting stores a website and makes it available online. HTTPS encrypts the connection between the visitor’s browser and the website.</p>
     </section>
 
-    <section>
-      <h2>TXT record</h2>
-      <p>Stores text in DNS, often for verification.</p>
-    </section>
-
-    <section>
-      <h2>HTTPS</h2>
-      <p>Encrypts information exchanged between a browser and a website.</p>
-    </section>
-
-    <footer>Hosted with GitHub Pages.</footer>
+    <footer>Project website hosted with GitHub Pages.</footer>
   </main>
 </body>
 </html>
